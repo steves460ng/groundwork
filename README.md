@@ -25,7 +25,7 @@ Setup itself takes time and tokens, so groundwork suits **long-lived projects**.
 
 ## What it does
 
-Run `/groundwork` and Claude asks you questions one at a time: seven at most, each with a recommended default. When you're done, it creates the files below, verifies that the checks and hooks work, and opens a PR.
+Run `/groundwork` and Claude asks you questions one at a time: ten at most, each with a recommended default. When you're done, it creates the files below, verifies that the checks and hooks work, and opens a PR.
 
 | Output | Purpose |
 |---|---|
@@ -35,7 +35,7 @@ Run `/groundwork` and Claude asks you questions one at a time: seven at most, ea
 | `.claude/notes.md` | Work notes, 20 lines max. Skipped if the repository already has a handoff document such as HANDOFF |
 | `CLAUDE.md` | 60 lines max. Use only the check command, check CI results after pushing, work on a branch and merge PRs only with your approval, read the handoff notes first (recommended), and so on |
 | `CONTEXT.md` + generator script | Optional, for larger projects. Holds only what a script can extract reliably: structure, entry points, exported names |
-| `ci.yml` | Full checks run in CI. Docs-only changes are skipped |
+| `ci.yml` | Full checks run in CI. Docs-only changes are skipped. Artifacts are kept as briefly as possible by default (1 day, build outputs only on manual runs) |
 
 It never adds tools or dependencies you weren't asked about. Run it again on an already set-up repository and it asks only about what changed, showing a diff before touching existing files.
 
